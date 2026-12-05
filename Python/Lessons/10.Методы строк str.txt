@@ -1,0 +1,270 @@
+# Python — Методы строк (str)
+
+## 1. Изменение регистра
+
+### upper() — все буквы заглавные
+
+```python
+text = "Hello Python"
+print(text.upper())
+# HELLO PYTHON
+```
+
+### lower() — все буквы строчные
+
+```python
+print("HELLO Python".lower())
+# hello python
+```
+
+### capitalize() — первая буква заглавная, остальные строчные
+
+```python
+print("hello PYTHON".capitalize())
+# Hello python
+```
+
+### title() — первая буква каждого слова заглавная
+
+```python
+print("hello python world".title())
+# Hello Python World
+```
+
+### swapcase() — меняет регистр на противоположный
+
+```python
+print("Hello PYTHON".swapcase())
+# hELLO python
+```
+
+## 2. Удаление пробелов по краям
+
+### strip() — удаляет пробельные символы с обоих краёв
+
+```python
+print("  hello  ".strip())
+# hello
+```
+
+### lstrip() — удаляет пробелы слева
+
+```python
+print("  hello  ".lstrip())
+# hello
+```
+
+### rstrip() — удаляет пробелы справа
+
+```python
+print("  hello  ".rstrip())
+#   hello
+```
+
+Эти методы не изменяют исходную строку, а возвращают новую.
+
+## 3. Поиск и подсчёт
+
+### find() — индекс первого вхождения подстроки
+
+```python
+text = "hello world"
+print(text.find("world"))
+# 6
+```
+
+Если подстрока не найдена, возвращает `-1`.
+
+### index() — индекс первого вхождения
+
+```python
+print("hello".index("e"))
+# 1
+```
+
+Если подстрока не найдена, возникает `ValueError`.
+
+### count() — количество вхождений
+
+```python
+print("banana".count("a"))
+# 3
+```
+
+### startswith() — начинается ли строка с указанной подстроки
+
+```python
+print("python.py".startswith("python"))
+# True
+```
+
+### endswith() — заканчивается ли строка указанной подстрокой
+
+```python
+print("python.py".endswith(".py"))
+# True
+```
+
+## 4. Замена и разделение
+
+### replace() — заменяет одну подстроку другой
+
+```python
+text = "I like cats"
+print(text.replace("cats", "dogs"))
+# I like dogs
+```
+
+Можно ограничить количество замен:
+
+```python
+print("one one one".replace("one", "two", 1))
+# two one one
+```
+
+### split() — разделяет строку на список
+
+```python
+text = "red green blue"
+print(text.split())
+# ['red', 'green', 'blue']
+```
+
+По умолчанию разделяет по пробельным символам.
+
+Можно указать разделитель:
+
+```python
+print("red,green,blue".split(","))
+# ['red', 'green', 'blue']
+```
+
+### join() — объединяет строки из итерируемого объекта
+
+```python
+words = ["red", "green", "blue"]
+print(", ".join(words))
+# red, green, blue
+```
+
+Важно: `join()` вызывается у строки-разделителя. Все элементы должны быть строками.
+
+## 5. Проверка содержимого строки
+
+Эти методы возвращают `True` или `False`.
+
+### isdigit() — состоит ли строка из цифр
+
+```python
+print("123".isdigit())  # True
+print("12a".isdigit()) # False
+```
+
+### isnumeric() — состоит ли строка из числовых символов
+
+```python
+print("123".isnumeric())  # True
+```
+
+`isnumeric()` распознаёт некоторые числовые символы, которые `isdigit()` не распознаёт.
+
+### isalpha() — только буквы
+
+```python
+print("Python".isalpha())  # True
+print("Python3".isalpha()) # False
+```
+
+### isalnum() — буквы и/или цифры
+
+```python
+print("Python3".isalnum()) # True
+print("Python 3".isalnum()) # False
+```
+
+Пробел не считается буквой или цифрой.
+
+### islower() — все буквенные символы в нижнем регистре
+
+```python
+print("hello".islower()) # True
+```
+
+### isupper() — все буквенные символы в верхнем регистре
+
+```python
+print("HELLO".isupper()) # True
+```
+
+### isspace() — строка состоит из пробельных символов
+
+```python
+print("   ".isspace()) # True
+print(" a ".isspace()) # False
+```
+
+## 6. Выравнивание строк
+
+### center() — размещает строку по центру
+
+```python
+print("cat".center(7, "-"))
+# --cat--
+```
+
+### ljust() — выравнивает строку по левому краю
+
+```python
+print("cat".ljust(6, "-"))
+# cat---
+```
+
+### rjust() — выравнивает строку по правому краю
+
+```python
+print("cat".rjust(6, "-"))
+# ---cat
+```
+
+## 7. Дополнение нулями
+
+### zfill() — добавляет нули слева до нужной длины
+
+```python
+print("42".zfill(5))
+# 00042
+```
+
+## 8. Важные особенности строковых методов
+
+Строки неизменяемы. Методы возвращают новую строку, а исходная строка остаётся прежней.
+
+```python
+text = "hello"
+text.upper()
+
+print(text)
+# hello
+```
+
+Чтобы сохранить результат, присвой его переменной:
+
+```python
+text = text.upper()
+print(text)
+# HELLO
+```
+
+Методы вызываются через точку: `строка.метод()`.
+
+## Главное, что нужно запомнить
+
+- `upper()`, `lower()` — меняют регистр.
+- `strip()` — удаляет пробелы по краям.
+- `find()` — ищет подстроку и возвращает `-1`, если её нет.
+- `count()` — считает вхождения.
+- `replace()` — заменяет подстроку.
+- `split()` — строка в список.
+- `join()` — объединяет строки.
+- `isdigit()`, `isalpha()`, `isalnum()` — проверяют содержимое.
+- Методы не меняют исходную строку автоматически.
